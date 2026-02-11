@@ -1,0 +1,227 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "userId": 101,
+      "username": "nature_soul",
+      "profilePic": "src\\assets\\profile1.jpg",
+      "postImage": "src\\assets\\post1.jpg",
+      "caption": "Peace begins where nature speaks 🌿",
+      "likes": 340,
+      "likedBy": [
+        "user_201",
+        "user_202",
+        "user_203"
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "user": "green_lover",
+          "text": "So calming 😍",
+          "time": "3h"
+        }
+      ],
+      "createdAt": "2026-02-01T06:30:00Z"
+    },
+    {
+      "id": "2",
+      "userId": 102,
+      "username": "cinema_freak",
+      "profilePic": "src\\assets\\profile2.jpg",
+      "postImage": "src\\assets\\post2.jpg",
+      "caption": "Weekend = Movies + Popcorn 🍿🎬",
+      "likes": 215,
+      "likedBy": [
+        "user_301",
+        "user_302"
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "user": "movie_buff",
+          "text": "Which movie bro?",
+          "time": "2h"
+        }
+      ],
+      "createdAt": "2026-02-02T14:10:00Z"
+    },
+    {
+      "id": "3",
+      "userId": 103,
+      "username": "mountain_vibes",
+      "profilePic": "src\\assets\\profile3.jpg",
+      "postImage": "src\\assets\\post3.jpg",
+      "caption": "Mountains > Everything 🏔️",
+      "likes": 410,
+      "likedBy": [
+        "user_401",
+        "user_402",
+        "user_403"
+      ],
+      "comments": [],
+      "createdAt": "2026-02-03T05:45:00Z"
+    },
+    {
+      "id": "4",
+      "userId": 104,
+      "username": "series_addict",
+      "profilePic": "src\\assets\\profile4.jpg",
+      "postImage": "src\\assets\\post4.jpg",
+      "caption": "One more episode… then sleep 😴📺",
+      "likes": 520,
+      "likedBy": [
+        "user_501",
+        "user_502"
+      ],
+      "comments": [
+        {
+          "id": 1,
+          "user": "binge_watcher",
+          "text": "Relatable 😂",
+          "time": "1h"
+        }
+      ],
+      "createdAt": "2026-02-03T21:20:00Z"
+    },
+    {
+      "id": "5",
+      "userId": 105,
+      "username": "forest_diary",
+      "profilePic": "src\\assets\\profile5.jpg",
+      "postImage": "src\\assets\\post5.jpg",
+      "caption": "Lost in the woods 🌲",
+      "likes": 290,
+      "likedBy": [
+        "user_601",
+        "user_602"
+      ],
+      "comments": [],
+      "createdAt": "2026-02-04T07:10:00Z"
+    }
+  ],
+  "profile": {
+    "id": 101,
+    "username": "Gwen_stacy",
+    "profilepic": "src\\assets\\mypic.jpg",
+    "posts": 1,
+    "Bio": "NYC | Just a girl",
+    "followers": 3,
+    "following": 5
+  },
+  "suggestions": [
+    {
+      "id": "201",
+      "username": "nature_clicks",
+      "fullName": "Nature Clicks",
+      "profilePic": "src\\assets\\profile4.jpg",
+      "mutualFollowers": 3,
+      "reason": "Followed by mountain_vibes",
+      "isFollowing": false
+    },
+    {
+      "id": "202",
+      "username": "movie_adda",
+      "fullName": "Movie Adda",
+      "profilePic": "src\\assets\\suggestion.jpg",
+      "mutualFollowers": 5,
+      "reason": "Followed by cinema_freak",
+      "isFollowing": false
+    },
+    {
+      "id": "203",
+      "username": "travel_diary",
+      "fullName": "Travel Diary",
+      "profilePic": "src\\assets\\suggestion.jpg",
+      "mutualFollowers": 2,
+      "reason": "Suggested for you",
+      "isFollowing": false
+    },
+    {
+      "id": "204",
+      "username": "series_world",
+      "fullName": "Series World",
+      "profilePic": "src\\assets\\suggestion.jpg",
+      "mutualFollowers": 4,
+      "reason": "Popular in your area",
+      "isFollowing": false
+    },
+    {
+      "id": "205",
+      "username": "forest_life",
+      "fullName": "Forest Life",
+      "profilePic": "src\\assets\\suggestion.jpg",
+      "mutualFollowers": 1,
+      "reason": "Followed by forest_diary",
+      "isFollowing": false
+    }
+  ],
+  "stories": [
+    {
+      "id": "1",
+      "userId": 101,
+      "username": "arivu_dev",
+      "profilePic": "src\\assets\\mypic.jpg",
+      "storyMedia": "\\src\\assets\\post1.jpg",
+      "mediaType": "image",
+      "caption": "Morning vibes 🌅",
+      "createdAt": "2026-02-07T06:30:00Z",
+      "expiresAt": "2026-02-08T06:30:00Z",
+      "viewedBy": [
+        "user_201",
+        "user_202"
+      ]
+    },
+    {
+      "id": "2",
+      "userId": 102,
+      "username": "nut_soul",
+      "profilePic": "src\\assets\\profile2.jpg",
+      "storyMedia": "\\src\\assets\\post2.jpg",
+      "mediaType": "image",
+      "caption": "Lost in nature 🌿",
+      "createdAt": "2026-02-07T07:15:00Z",
+      "expiresAt": "2026-02-08T07:15:00Z",
+      "viewedBy": []
+    },
+    {
+      "id": "3",
+      "userId": 103,
+      "username": "movie_scene",
+      "profilePic": "src\\assets\\profile3.jpg",
+      "storyMedia": "\\src\\assets\\post3.jpg",
+      "mediaType": "image",
+      "caption": "That one scene 🎬🔥",
+      "createdAt": "2026-02-07T09:00:00Z",
+      "expiresAt": "2026-02-08T09:00:00Z",
+      "viewedBy": [
+        "user_301"
+      ]
+    }
+  ],
+  "followers": [
+    {
+      "id": "204",
+      "username": "series_world"
+    },
+    {
+      "id": "205",
+      "username": "forest_life"
+    },
+    {
+      "id": "205",
+      "username": "forest_life"
+    },
+    {
+      "id": "204",
+      "username": "series_world"
+    },
+    {
+      "id": "203",
+      "username": "travel_diary"
+    },
+    {
+      "id": "202",
+      "username": "movie_adda"
+    }
+  ]
+}
