@@ -1,0 +1,492 @@
+========================
+REACT NOTES
+========================
+
+========================
+1. REACT COMPONENTS
+========================
+
+Definition:
+Components are reusable building blocks in React.
+They are like JavaScript functions, but they return UI (HTML-like elements).
+
+Why Components?
+- Reusability
+- Clean code
+- Easy maintenance
+- Separation of logic
+
+------------------------
+Types of Components
+------------------------
+
+1. Functional Components
+- Simple JavaScript functions
+- Return JSX
+- Recommended in modern React
+- Uses Hooks (useState, useEffect, etc.)
+
+2. Class Components
+- Older React style
+- Uses ES6 classes
+- Extends React.Component
+- Still supported but rarely used in new projects
+
+------------------------
+State
+------------------------
+- Used to store internal data
+- Can change over time
+- Changes cause re-render
+
+------------------------
+Reusability
+------------------------
+- Same component can be used multiple times
+- Reduces duplicate code
+
+------------------------
+Isolation
+------------------------
+- Each component handles its own logic
+- Changes in one component don’t affect others
+
+========================
+2. BASIC COMPONENT EXAMPLE
+========================
+
+Example Component:
+
+const name = "I am Batman";
+const address = "Gotham City";
+
+function App() {
+
+  const changeText = () => {
+    document.getElementById("ct").innerText = "I'm Vengeance";
+  };
+
+  return (
+    <div>
+      <h1>{name}</h1>
+      <h2 id="ct">{address}</h2>
+      <h2>Contact Us</h2>
+      <button onClick={changeText}>HELP</button>
+    </div>
+  );
+}
+
+export default App;
+
+NOTE:
+Direct DOM manipulation is NOT recommended in React.
+We should use state instead (shown later).
+
+========================
+3. JSX
+========================
+
+JSX stands for JavaScript XML.
+
+It allows us to write HTML-like code inside JavaScript.
+
+Example:
+
+const element = <h1>Hello World</h1>;
+
+Behind the scenes:
+JSX → JavaScript → React.createElement()
+
+========================
+4. STYLING IN REACT
+========================
+
+------------------------
+A. External CSS
+------------------------
+
+App.css
+.card {
+  background-color: red;
+}
+
+App.jsx
+function App() {
+  return (
+    <div className="card">
+      <h1>This is main webpage</h1>
+    </div>
+  );
+}
+
+------------------------
+B. CSS Modules
+------------------------
+
+Why CSS Modules?
+- Styles apply only to that component
+- No class name conflicts
+
+Steps:
+
+1. Create file: App.module.css
+
+.card {
+  background-color: red;
+}
+
+2. Import in component
+
+import styles from "./App.module.css";
+
+function App() {
+  return (
+    <div className={styles.card}>
+      <h1>This is main webpage</h1>
+    </div>
+  );
+}
+
+------------------------
+C. Inline (Internal) CSS
+------------------------
+
+export default function App() {
+
+  const styles = {
+    backgroundColor: "red",
+    padding: "20px"
+  };
+
+  return (
+    <div style={styles}>
+      <h1>Hello World</h1>
+      <h2>What we know is a drop, what we don't know is an ocean</h2>
+    </div>
+  );
+}
+
+========================
+5. PROPS
+========================
+
+Definition:
+Props are arguments passed into components.
+
+Purpose:
+- Customize components
+- Reuse components with different data
+
+Rules:
+- Props are read-only
+- Child cannot modify props
+
+------------------------
+Props Example
+------------------------
+
+Parent Component:
+
+<Course 
+  name="HTML" 
+  price="$199" 
+  image={htmlImage} 
+/>
+
+Child Component:
+
+function Course(props) {
+  return (
+    <div className="card">
+      <img src={props.image} alt="course" />
+      <h3>{props.name}</h3>
+      <p>{props.price}</p>
+    </div>
+  );
+}
+
+========================
+6. STATE
+========================
+
+Definition:
+State is a special variable that stores dynamic data.
+
+Purpose:
+- Make UI interactive
+- Respond to user actions
+
+Rules:
+- State can change
+- Updating state re-renders component
+
+------------------------
+Props vs State
+------------------------
+
+Feature            Props                     State
+--------------------------------------------------------
+Who controls it?    Parent component          Component itself
+Mutable?            No                        Yes
+Purpose             Pass data                 Manage changing data
+Re-render?          Yes                       Yes
+
+========================
+7. DYNAMIC CONTENT LOADING
+========================
+
+import React from "react";
+
+function CourseItem({ name, price, rating }) {
+  return (
+    <div style={{ border: "1px solid gray", margin: "10px", padding: "10px" }}>
+      <h2>{name}</h2>
+      <p>Price: {price}</p>
+      <p>Rating: {rating} ⭐</p>
+    </div>
+  );
+}
+
+function Course() {
+
+  const courses = [
+    { name: "HTML", price: "199", rating: 5 },
+    { name: "CSS", price: "150", rating: 4 }
+  ];
+
+  return (
+    <>
+      {courses.map((c, index) => (
+        <CourseItem 
+          key={index}
+          name={c.name}
+          price={c.price}
+          rating={c.rating}
+        />
+      ))}
+    </>
+  );
+}
+
+export default Course;
+
+========================
+8. HOOKS
+========================
+
+------------------------
+A. useState
+------------------------
+
+useState is used to store and update data.
+
+Without useState:
+❌ UI does not update
+
+With useState:
+✅ UI updates automatically
+
+Example:
+
+const [count, setCount] = useState(0);
+
+------------------------
+B. useEffect
+------------------------
+
+useEffect runs side effects.
+
+Side effects:
+- API calls
+- DOM updates
+- Timers
+- Subscriptions
+
+------------------------
+Fetching API Data
+------------------------
+
+Command to host JSON:
+npx json-server --watch data/db.json --port 3000
+
+Example:
+
+useEffect(() => {
+  fetch("http://localhost:3000/courses")
+    .then(res => res.json())
+    .then(data => setCourses(data));
+}, []);
+
+========================
+9. CLEANUP & ABORT FETCH
+========================
+
+Why?
+If user leaves page before fetch completes, app may crash.
+
+Solution: AbortController
+
+useEffect(() => {
+
+  const controller = new AbortController();
+  const signal = controller.signal;
+
+  fetch("http://localhost:3000/posts", { signal })
+    .then(res => res.json())
+    .then(data => setValue(data))
+    .catch(err => console.log(err));
+
+  return () => {
+    console.log("Component unmounted");
+    controller.abort();
+  };
+
+}, []);
+
+========================
+10. SETTIMEOUT
+========================
+
+setTimeout(() => {
+  console.log("Happy World");
+}, 2000);
+
+Meaning:
+After 2 seconds → message prints
+
+========================
+11. REACT ROUTER
+========================
+
+Install:
+npm install react-router-dom
+
+Import:
+import { createBrowserRouter, RouterProvider, Link } from "react-router-dom";
+
+Example:
+
+const router = createBrowserRouter([
+  { path: "/", element: <Home />, errorElement: <NotFound /> },
+  { path: "/login", element: <Login /> },
+  { path: "/counter", element: <Counter /> }
+]);
+
+Use:
+<RouterProvider router={router} />
+
+Navigation:
+<Link to="/login">Login</Link>
+
+========================
+12. useContext
+========================
+
+Purpose:
+Share data without prop drilling.
+
+Steps:
+
+1. Create context
+export const DataContext = createContext();
+
+2. Provide data
+<DataContext.Provider value={data}>
+  <App />
+</DataContext.Provider>
+
+3. Consume data
+const data = useContext(DataContext);
+
+========================
+13. useParams
+========================
+
+useParams reads dynamic values from URL.
+
+Route:
+<Route path="/post/:id" />
+
+Component:
+
+function PostDetails() {
+  const { id } = useParams();
+
+  useEffect(() => {
+    fetch(`http://localhost:3000/posts/${id}`)
+      .then(res => res.json())
+      .then(data => setPost(data));
+  }, [id]);
+
+  return <h2>{post?.title}</h2>;
+}
+
+========================
+14. REDUX (BASIC IDEA)
+========================
+
+Redux is a global state management library.
+
+Without Redux:
+❌ Props drilling
+
+With Redux:
+✅ Any component can access data
+
+Redux = Central data store
+
+========================
+15. COMPONENT LIFECYCLE
+========================
+
+Lifecycle stages:
+- Mount (Birth)
+- Update (Growth)
+- Unmount (Death)
+
+========================
+16. AXIOS + CRUD
+========================
+
+Axios is used to send HTTP requests.
+
+Why Axios?
+- Cleaner syntax
+- Auto JSON handling
+- Better error handling
+
+CRUD:
+C - Create (POST)
+R - Read (GET)
+U - Update (PUT / PATCH)
+D - Delete (DELETE)
+
+------------------------
+Axios Examples
+------------------------
+
+POST:
+axios.post("http://localhost:3000/posts", {
+  title: "New Post"
+});
+
+GET:
+axios.get("http://localhost:3000/posts")
+  .then(res => console.log(res.data));
+
+PUT:
+axios.put("http://localhost:3000/posts/1", {
+  title: "Updated Title"
+});
+
+PATCH:
+axios.patch("http://localhost:3000/posts/1", {
+  caption: "Updated Caption"
+});
+
+DELETE:
+axios.delete("http://localhost:3000/posts/1");
+
+========================
+END OF REACT NOTES
+========================
